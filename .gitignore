@@ -1,0 +1,12 @@
+# Built by training/make_data.sh, the host programs and PlatformIO.
+data/
+firmware/.pio/
+__pycache__/
+*.pt
+/play
+host/play
+host/gen_data
+host/eval_rules
+host/filter_eval
+host/selfplay
+/hf-upload/

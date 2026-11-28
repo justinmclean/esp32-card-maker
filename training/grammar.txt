@@ -1,0 +1,4 @@
+family=shed deck jokers deal match_suit match_rank match_colour match_higher match_adjacent stuck power_2 power_3 power_4 power_5 power_6 power_7 power_8 power_9 power_10 power_J power_Q power_K power_A power_joker scoring target name_a name_b
+family=tricks deck deal trump follow goal scoring target name_a name_b
+family=collect deck deal meld wild scoring target name_a name_b
+family=capture deck deal table capture aim sweep scoring target name_a name_b
