@@ -34,6 +34,10 @@ The trained model is in this repo: **`firmware/model/model.bin`** (82 KB), with
 `firmware/model/tokenizer.json` (its 215 rule tokens). The same files, with a model card,
 are on Hugging Face: [jmclean/esp32-card-maker](https://huggingface.co/jmclean/esp32-card-maker).
 
+That is small for a generative model: the other ESP32 text models on Hugging Face are
+mostly 1 to 15 MB. It gets away with it because its job is narrow, and the engine does
+the rest.
+
 `model.bin` is the device format: 4-bit weights in the layout from
 [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai), whose inference code
 (`firmware/src/llm.h`) runs it. To fine-tune it further, start from the full-precision

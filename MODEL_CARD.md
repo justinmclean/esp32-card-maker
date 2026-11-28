@@ -125,6 +125,7 @@ which has the fewest, was repeated 4 times so each family has a fair share.
 #### Speeds, Sizes, Times
 
 - 148,576 parameters (99,424 in the transformer core); 82 KB on the device at 4 bits
+- Small for a generative model: other ESP32 text models on Hugging Face are mostly 1 to 15 MB
 - About a minute of training on an Apple M3 MacBook CPU
 - 0.2 to 0.5 seconds to write a rule set on an ESP32-S3 at 240 MHz
 
