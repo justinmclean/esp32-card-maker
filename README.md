@@ -38,6 +38,17 @@ That is small for a generative model: the other ESP32 text models on Hugging Fac
 mostly 1 to 15 MB. It gets away with it because its job is narrow, and the engine does
 the rest.
 
+Narrow doesn't mean few games. Counting every combination of rules the model can write
+that the engine accepts, there are about 59 quadrillion (5.9 x 10^16) possible games,
+ignoring the name, powers on ranks a 32-card deck removes, and a joker's power when there
+are no jokers. Most of that variety is in shedding games: each of the 13 ranks can have
+one of 8 powers (including none), which alone gives 8^13, about 550 billion. Tricks,
+collecting and capturing games come to about 29,000 between them. The model still picks
+the four kinds about evenly, because training repeats the smaller families' rule sets: in
+400 games from `host/play`, each came up between 21% and 30% of the time. Many games are
+close variants (the same game with a different deal size), and not all pass the engine's
+tests.
+
 `model.bin` is the device format: 4-bit weights in the layout from
 [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai), whose inference code
 (`firmware/src/llm.h`) runs it. To fine-tune it further, start from the full-precision
