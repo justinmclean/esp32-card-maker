@@ -140,11 +140,16 @@ the screen.
 
 ## Train it yourself
 
-1. Clone [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) at commit `52ebcbb`, set up
-   its environment, and apply `training/esp32-ai.patch`:
+1. Clone [justinmclean/esp32-ai](https://github.com/justinmclean/esp32-ai), a fork of
+   [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) with the training options this
+   needs (another data folder, windows that start at each rule set, starting from saved
+   weights, and CPU training), check out commit `75bc998`, the one this model was trained
+   with, and set up its environment. The same changes are in `training/esp32-ai.patch`, for
+   applying to slvDev's commit `52ebcbb` yourself.
 
    ```bash
-   git apply /path/to/esp32-card-maker/training/esp32-ai.patch
+   git clone https://github.com/justinmclean/esp32-ai.git ~/esp32-ai
+   git -C ~/esp32-ai checkout 75bc998
    ```
 
 2. Point `ESP32AI` at that checkout (default `~/esp32-ai`), then make the training data.

@@ -18,7 +18,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-# The esp32-ai checkout (with esp32-ai.patch applied): $ESP32AI, or ~/esp32-ai.
+# The esp32-ai checkout (justinmclean/esp32-ai, or slvDev's with esp32-ai.patch applied):
+# $ESP32AI, or ~/esp32-ai.
 ESP32AI = Path(os.environ.get("ESP32AI", Path.home() / "esp32-ai"))
 FIRMWARE = Path(__file__).resolve().parent.parent / "firmware"
 sys.path.insert(0, str(ESP32AI))

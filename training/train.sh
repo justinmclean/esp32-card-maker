@@ -1,7 +1,8 @@
 #!/bin/bash
 # Train the rule model (about a minute on a laptop CPU) and export it for the device:
 # firmware/model/model.bin, firmware/model/tokenizer.json and firmware/src/rule_vocab.h.
-# Needs esp32-ai with esp32-ai.patch applied, and the data from make_data.sh.
+# Needs justinmclean/esp32-ai (or slvDev's esp32-ai with esp32-ai.patch applied), and the
+# data from make_data.sh.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ESP32AI=${ESP32AI:-$HOME/esp32-ai}
