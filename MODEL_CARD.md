@@ -38,7 +38,8 @@ plays them.
 - **Model type:** decoder-only transformer with per-layer embeddings, autoregressive over
   rule tokens
 - **License:** MIT
-- **Inference code:** [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) (MIT)
+- **Inference code:** [justinmclean/esp32-ai](https://github.com/justinmclean/esp32-ai), a fork of
+  [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai) (MIT)
 
 ### Model Sources
 

@@ -8,6 +8,7 @@
 #include "esp_partition.h"
 #include "esp_heap_caps.h"
 #define LLM_INT8_ACT 1
+#include "llm_s3.h"     // the ESP32-S3 vector kernels; before llm.h
 #include "llm.h"
 #if __has_include("rule_vocab.h")
 #include "rule_vocab.h"   // made by tools/export_model.py with the model
@@ -601,9 +602,14 @@ static bool loadRuleModel() {
   sc.att = (float *)ps(D * 4); sc.g1 = (float *)ps(F * 4); sc.g2 = (float *)ps((P > F ? P : F) * 4);
   sc.ple = (float *)ps(L * P * 4); sc.tmpP = (float *)ps(L * P * 4); sc.trow = (float *)ps(L * P * 4);
   sc.scores = (float *)ps(S * 4); sc.logits = (float *)ps(model.out_vocab * 4);
-  sc.kcache = (float *)ps((size_t)L * S * D * 4); sc.vcache = (float *)ps((size_t)L * S * D * 4);
-  if (!sc.vcache) return false;
-  Serial.printf("rule model loaded: D=%d L=%d vocab=%d\n", D, L, model.out_vocab);
+  // The attention cache in 8-bit keys and 16-bit values (LLM_KV_QUANT), in place of floats.
+  void *kv = ps(llm_kv_quant_bytes(&model));
+  if (!kv || !sc.logits) return false;
+  llm_kv_quant_bind(&model, &sc, kv, NULL, NULL);
+  // The S3's vector instructions on both cores, weights in PSRAM: internal RAM stays free for
+  // the game. If this fails, the portable code still runs, more slowly.
+  int n = llm_s3_init(&model, NULL, 1, 0);
+  Serial.printf("rule model loaded: D=%d L=%d vocab=%d, llm_s3_init %d\n", D, L, model.out_vocab, n);
   return true;
 #else
   return false;

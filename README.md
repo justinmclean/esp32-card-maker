@@ -50,10 +50,13 @@ close variants (the same game with a different deal size), and not all pass the 
 tests.
 
 `model.bin` is the device format: 4-bit weights in the layout from
-[slvDev/esp32-ai](https://github.com/slvDev/esp32-ai), whose inference code
-(`firmware/src/llm.h`) runs it. To fine-tune it further, start from the full-precision
-weights in **`weights/card-maker.safetensors`**; `training/weights.py` turns them into a
-checkpoint training can start from.
+[slvDev/esp32-ai](https://github.com/slvDev/esp32-ai). The inference code in
+`firmware/src` (`llm.h`, `llm_s3.h` and `llm_s3_dot.S`) is from
+[justinmclean/esp32-ai](https://github.com/justinmclean/esp32-ai) at commit `074f6bd`,
+which adds the ESP32-S3's vector instructions and a quantised attention cache: writing a
+rule set went from 0.12 to 0.35 seconds down to 0.06. To fine-tune it further, start from
+the full-precision weights in **`weights/card-maker.safetensors`**; `training/weights.py`
+turns them into a checkpoint training can start from.
 
 ## How it works
 
@@ -170,7 +173,9 @@ the screen.
 
 ## Licences and credits
 
-- **Code:** MIT (`LICENSE`). `firmware/src/llm.h` is from
-  [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai), MIT (`LICENSE-esp32-ai`).
+- **Code:** MIT (`LICENSE`). `firmware/src/llm.h`, `llm_s3.h` and `llm_s3_dot.S` are from
+  [justinmclean/esp32-ai](https://github.com/justinmclean/esp32-ai), a fork of
+  [slvDev/esp32-ai](https://github.com/slvDev/esp32-ai), MIT (`LICENSE-esp32-ai`), with
+  vector kernels from [msb-msb/esp32-ai](https://github.com/msb-msb/esp32-ai) (MIT).
 - **Model:** MIT, like the code. It is trained only on rule sets this repo's engine
   generated.
