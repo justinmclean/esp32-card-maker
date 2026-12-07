@@ -135,7 +135,7 @@ pio run -e m5stack-cores3 -t upload_model
 pio run -e m5stack-cores3 -t upload
 ```
 
-The model goes into flash at 0x890000, inside the `model` partition in `partitions.csv`,
+The model goes into flash at 0x8E0000, inside the `model` partition in `partitions.csv`,
 so it can share that partition with other models. Over serial (115200) you can also play
 by typing: `invent`, `play 3` (card 3 of your hand), `draw`, `suit hearts`, `next`,
 `rules`. `tools/serial_play.py` plays a game from a terminal; `tools/screenshot.py` saves

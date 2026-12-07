@@ -6,6 +6,7 @@
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "esp_partition.h"
+#include "model_dir.h"
 #include "esp_heap_caps.h"
 #define LLM_INT8_ACT 1
 #include "llm_s3.h"     // the ESP32-S3 vector kernels; before llm.h
@@ -576,10 +577,10 @@ static void deleteSaved(int k) {
 // ---- inventing ----------------------------------------------------------------------------
 // ---- the rule-set model ---------------------------------------------------------------------
 // A small model (tools/export_model.py) that writes rule sets as tokens, trained on rule sets
-// that passed the full self-play test on the Mac. It sits 7 MB into the "model" partition,
-// after the recipe and sprite models. It is required: random rule sets pass the self-play
+// that passed the full self-play test on the Mac. It sits 0x750000 into the "model" partition,
+// after the recipe, bard, cocktail and sprite models (0x8E0000 in flash). It is required: random rule sets pass the self-play
 // test half as often and play worse, so there is no fallback.
-static const size_t RULE_MODEL_OFFSET = 0x700000;   // within the partition: 0x890000 in flash
+static const size_t RULE_MODEL_OFFSET = 0x750000;   // within the "model" partition (packed layout)
 static const float RULE_TEMPERATURE = 1.3f;          // Mac test: more variety, same pass rate
 static Model model;
 static Scratch sc;
@@ -589,10 +590,11 @@ static bool loadRuleModel() {
 #ifdef HAVE_RULE_MODEL
   const esp_partition_t *part = esp_partition_find_first(
       ESP_PARTITION_TYPE_DATA, (esp_partition_subtype_t)0x40, "model");
-  if (!part || part->size <= RULE_MODEL_OFFSET) return false;
+  size_t off = model_dir_find(part, "card", RULE_MODEL_OFFSET);   // the lookup table, else the fixed offset
+  if (!part || part->size <= off) return false;
   const void *base;
   esp_partition_mmap_handle_t h;
-  if (esp_partition_mmap(part, RULE_MODEL_OFFSET, part->size - RULE_MODEL_OFFSET,
+  if (esp_partition_mmap(part, off, part->size - off,
                          ESP_PARTITION_MMAP_DATA, &base, &h) != ESP_OK) return false;
   if (llm_load((const uint8_t *)base, &model) || model.out_vocab != RULE_VOCAB) return false;
   Cfg *c = &model.c;

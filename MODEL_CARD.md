@@ -98,7 +98,7 @@ pio run -e m5stack-cores3 -t upload
 
 ## Files
 
-- `model.bin`: the device model, 4-bit weights (82 KB). Flashed at 0x890000.
+- `model.bin`: the device model, 4-bit weights (82 KB). Flashed at 0x8E0000.
 - `tokenizer.json`: the 215 rule tokens and each family's field order.
 - `card-maker.safetensors`: full-precision weights (0.6 MB), for fine-tuning. The
   repository's `training/weights.py` turns them into a checkpoint training can start from.
