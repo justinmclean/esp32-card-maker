@@ -6,7 +6,7 @@
 #include "esp_random.h"
 #include "esp_timer.h"
 #include "esp_partition.h"
-#include "model_dir.h"
+#include "model_card.h"   // and model_dir.h
 #include "esp_heap_caps.h"
 #define LLM_INT8_ACT 1
 #include "llm_s3.h"     // the ESP32-S3 vector kernels; before llm.h
@@ -586,17 +586,15 @@ static Model model;
 static Scratch sc;
 static bool haveModel = false;
 
+#ifdef HAVE_RULE_MODEL
+static bool isRuleModel(const uint8_t *b) { return !llm_load(b, &model) && model.out_vocab == RULE_VOCAB; }
+#endif
+
 static bool loadRuleModel() {
 #ifdef HAVE_RULE_MODEL
-  const esp_partition_t *part = esp_partition_find_first(
-      ESP_PARTITION_TYPE_DATA, (esp_partition_subtype_t)0x40, "model");
-  size_t off = model_dir_find(part, "card", RULE_MODEL_OFFSET);   // the lookup table, else the fixed offset
-  if (!part || part->size <= off) return false;
-  const void *base;
-  esp_partition_mmap_handle_t h;
-  if (esp_partition_mmap(part, off, part->size - off,
-                         ESP_PARTITION_MMAP_DATA, &base, &h) != ESP_OK) return false;
-  if (llm_load((const uint8_t *)base, &model) || model.out_vocab != RULE_VOCAB) return false;
+  // From flash if it is there, else from the card (model_card.h); with neither, the built-in
+  // rules are dealt.
+  if (!model_flash("card", RULE_MODEL_OFFSET, isRuleModel) && !model_card("card", isRuleModel)) return false;
   Cfg *c = &model.c;
   int D = c->dim, L = c->n_layers, P = c->ple_dim, F = c->ffn, S = c->seq_len;
   auto ps = [](size_t n) { return heap_caps_malloc(n, MALLOC_CAP_SPIRAM); };
