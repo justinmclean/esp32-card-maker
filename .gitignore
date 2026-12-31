@@ -10,3 +10,4 @@ host/eval_rules
 host/filter_eval
 host/selfplay
 /hf-upload/
+platformio_local.ini
